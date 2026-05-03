@@ -1,0 +1,1 @@
+1. ESTE FORMATO ES PARA REFERENCIAR IMAGEN:\raggedleft Nota: La Figura~\ref{fig:modelo-imagen} muestra el esquema del área de estudio utilizada en la presente investigación sdfjsdlkfjsdljfsdl 

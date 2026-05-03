@@ -1,0 +1,310 @@
+% ╔══════════════════════════════════════════════════════════╗
+% ║                  ARCHIVO PRINCIPAL                       ║
+% ╚══════════════════════════════════════════════════════════╝
+\documentclass[12pt, letterpaper]{report}
+
+% ─── Codificación e idioma ────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-nodecimaldot, es-noshorthands]{babel}
+
+% ─── Fuente: Times New Roman ─────────────────────────────
+\usepackage{mathptmx}
+
+\usepackage{indentfirst} % Obliga a sangrar el primer párrafo de cada sección
+\setlength{\parindent}{1.27cm} % Define el tamaño de la sangría
+
+% ─── Márgenes: carta 21.59×27.94 cm, márgenes 2.54 cm ───
+\usepackage[
+  letterpaper,
+  top    = 2.54cm,
+  bottom = 2.54cm,
+  left   = 2.54cm,
+  right  = 2.54cm
+]{geometry}
+
+% ─── Espaciado interlineado 2.0 ──────────────────────────
+\usepackage{setspace}
+\doublespacing
+\setlength{\parskip}{0pt}       % Sin espacio extra entre párrafos
+\setlength{\parindent}{1.27cm}  % Sangría primera línea
+
+% ─── Primer párrafo de cada sección también sangrado ─────
+\usepackage{indentfirst}
+
+% ─── Alineación a la izquierda (sin justificar) ──────────
+\usepackage{ragged2e}
+
+% ─── Numeración: capítulos en romano, secciones en arábigo
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% ─── Formato de encabezados (titlesec) ───────────────────
+\usepackage{titlesec}
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\counterwithout{table}{chapter}
+\renewcommand{\thetable}{\arabic{table}}
+
+% NIVEL 1 – Capítulo: centrado, negrita, mayúsculas
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {CAPÍTULO \Roman{chapter}}
+  {0pt}
+  {\bfseries\centering\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+
+% NIVEL 2 – Sección: izquierda, negrita, mayúsculas
+\titleformat{\section}
+  {\normalfont\bfseries}
+  {\thesection}
+  {1em}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% NIVEL 3 – Subsección: izquierda, negrita y cursiva
+\titleformat{\subsection}
+  {\normalfont\bfseries\itshape}
+  {\thesubsection}
+  {1em}
+  {}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% NIVEL 4 – Subsubsección: sangría, negrita, punto al final
+\titleformat{\subsubsection}[runin]
+  {\normalfont\bfseries}
+  {}
+  {0pt}
+  {}[.]
+\titlespacing*{\subsubsection}{1.27cm}{12pt}{0.5em}
+
+% NIVEL 5 – Párrafo: sangría, negrita, cursiva, punto al final
+\titleformat{\paragraph}[runin]
+  {\normalfont\bfseries\itshape}
+  {}
+  {0pt}
+  {}[.]
+\titlespacing*{\paragraph}{1.27cm}{12pt}{0.5em}
+
+
+%-----PRIMERO ACA AGREGAMOS PARA EDITAR EL NOMBRE DE LOS INDICES
+\addto\captionsspanish{\renewcommand{\listtablename}{}}
+
+\addto\captionsspanish{\renewcommand{\listfigurename}{}}
+
+% ╔══════════════════════════════════════════════════════════╗
+% ║                          CONFIGURACION INDICE               ║
+% ╚══════════════════════════════════════════════════════════╝
+% ─── Índice (tabla de contenidos) ────────────────────────
+\usepackage{tocloft}
+
+
+% 1. Hacemos que el título automático sea NADA
+% --- CONFIGURACIÓN PARA QUE EL TÍTULO SEA "ÍNDICE" Y ESTÉ CENTRADO ---
+
+
+% 1. Eliminamos el nombre automático para que no aparezca a la izquierda
+\addto\captionsspanish{\renewcommand{\contentsname}{}}
+
+% 2. Quitamos los espacios que el título invisible dejaría
+\setlength{\cftbeforetoctitleskip}{0 pt} 
+\setlength{\cftaftertoctitleskip}{80 pt}
+
+
+% Eliminar espacios automáticos de la clase report
+ % Sube el título "ÍNDICE"
+\setlength{\cftaftertoctitleskip}{10pt}  % Espacio entre el título y la primera línea
+
+% Control de separación entre líneas del índice
+\setlength{\cftbeforechapskip}{3pt}      % Ajusta este número a tu gusto
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+
+
+% Título de lista de tablas centrado
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{12pt}
+
+% Título de lista de figuras centrado
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{12pt}
+
+% Capítulos en el índice: negrita y con puntos líderes
+\renewcommand{\cftchappresnum}{CAPÍTULO }
+\renewcommand{\cftchapaftersnum}{\quad}
+\setlength{\cftchapnumwidth}{7.5em}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftchapindent}{0pt}
+
+% Figuras en el índice: mostrar "Figura 1 ..."
+\renewcommand{\cftfigpresnum}{Figura }
+\renewcommand{\cftfigaftersnum}{\quad}
+\setlength{\cftfignumwidth}{5em}
+\renewcommand{\cftfigfont}{\normalfont}
+\renewcommand{\cftfigpagefont}{\normalfont}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftfigindent}{0pt}
+
+% Tablas en el índice: mostrar "Tabla 1 ..."
+\renewcommand{\cfttabpresnum}{Tabla }
+\renewcommand{\cfttabaftersnum}{\quad}
+\setlength{\cfttabnumwidth}{5em}
+\renewcommand{\cfttabfont}{\normalfont}
+\renewcommand{\cfttabpagefont}{\normalfont}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\setlength{\cfttabindent}{0pt}
+
+% Secciones y subtítulos del índice: alineados a la izquierda y con puntos líderes
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{3em}
+
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsubsecindent}{0pt}
+\setlength{\cftsubsecnumwidth}{3.5em}
+
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsubsubsecindent}{0pt}
+\setlength{\cftsubsubsecnumwidth}{4em}
+
+% ─── Tablas ──────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+
+% Etiqueta en negrita + título en cursiva en línea aparte
+\captionsetup[table]{
+  labelfont        = bf,
+  textfont         = it,
+  labelsep         = newline,
+  position         = above,
+  justification    = raggedright,
+  singlelinecheck  = false,
+  skip             = 4pt
+}
+
+% ─── Figuras ─────────────────────────────────────────────
+\usepackage{graphicx}
+\graphicspath{{imagenes/}}
+\addto\captionsspanish{\renewcommand{\contentsname}{}}
+
+\captionsetup[figure]{
+  labelfont        = bf,
+  textfont         = it,
+  labelsep         = newline,
+  position         = below,
+  justification    = raggedright,
+  singlelinecheck  = false,
+  skip             = 6pt
+}
+
+% ─── Bibliografía APA con biblatex ───────────────────────
+\usepackage{csquotes}
+\usepackage[backend=biber, style=apa, sortcites=true]{biblatex}
+\addbibresource{referencias.bib}
+
+% Sangría francesa 1.27 cm en referencias
+\setlength{\bibhang}{1.27cm}
+
+% ─── Hipervínculos ───────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+
+
+
+% ═════════════════════════════════════════════════════════
+\begin{document}
+\RaggedRight   % Alineación izquierda en todo el documento
+
+% ── Carátula ─────────────────────────────────────────────
+\pagestyle{empty}
+\input{partes/caratula}
+
+% ── Páginas preliminares (numeración romana) ──────────────
+\cleardoublepage
+\pagestyle{plain}
+\pagenumbering{roman}
+\setcounter{page}{3}   % ← Ajusta el número inicial según tu doc
+
+% Desactivar sangría para el resumen
+\setlength{\parindent}{0pt}
+\input{partes/resumen}
+% Reactivar sangría
+\setlength{\parindent}{1.27cm}
+
+
+% ╔══════════════════════════════════════════════════════════╗
+% ║                   INTRODUCCION                                        ║
+% ╚══════════════════════════════════════════════════════════╝
+% Desactivar sangría para el abstract
+\setlength{\parindent}{0pt}
+\input{partes/abstract}
+% Reactivar sangría
+\setlength{\parindent}{1.27cm}
+
+% ── Índice ───────────────────────────────────────────────
+%\clearpage
+%\tableofcontents
+
+% ── Índice ──────────────────────────────────────────────
+\clearpage
+\begin{center}
+    \textbf{\Large ÍNDICE} % Esto pone el título centrado y en negrita
+\end{center}
+\tableofcontents % Ahora solo imprimirá la lista, sin el título de la izquierda
+
+
+
+
+
+%------------ PARA CAMBIAR EL NOMBRE DEL INDICE TABLAS Y SU ESPACIO
+%------------CON LOS SUB TIULOS
+\clearpage
+\begin{center}
+    \textbf{\Large Lista de tablas} % Título manual centrado
+\end{center}
+\vspace{-50 pt} % Ajusta para reducir el espacio con el contenido
+\listoftables
+%--------------------------------------------------------------
+\clearpage
+\begin{center}
+    \textbf{\Large Lista de figuras} % Título manual centrado
+\end{center}
+\vspace{-50 pt} % Ajusta para reducir el espacio con el contenido
+\listoffigures
+%--------------------------------------------------------------
+
+
+
+
+
+
+
+
+% ── Cuerpo del documento (numeración arábiga) ─────────────
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{15}  % ← Ajusta según el número real de páginas
+
+
+%CAPITULOS
+\include{partes/capitulo1}
+\include{partes/capitulo2}
+
+% ── Referencias ──────────────────────────────────────────
+\clearpage
+\printbibliography[heading=bibintoc, title={Referencias}]
+
+\end{document}
